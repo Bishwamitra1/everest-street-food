@@ -1,0 +1,6 @@
+.DS_Store
+.dist/
+.github/modernize/.runtime/
+.env
+.env.*
+EverestStreetFoodDraft.html
