@@ -6,11 +6,9 @@
     <title>Order Online - Everest Street Food</title>
     <!-- FAVICON -->
     <link rel="icon" type="image/png" href="EverestStreetFood.png">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -27,8 +25,15 @@
             background: #000;
             color: #fff;
             padding-top: 55px;
+            font-size: 14px;
+            line-height: 1.42857143;
             margin: 0;
         }
+
+        h2, h3 { margin: 20px 0 10px; line-height: 1.1; font-weight: 500; }
+        h3 { font-size: 24px; }
+        a { text-decoration: none; }
+        footer a:hover, footer a:focus { text-decoration: underline; }
 
         /* NAVIGATION BAR STYLES */
         .navbar-custom {
@@ -108,11 +113,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        .section-black {
-            background: #000;
-            color: #fff;
         }
 
         .section h2 {
@@ -242,22 +242,6 @@
             margin: 10px 0;
         }
 
-        .social-links {
-            margin-top: 20px;
-        }
-
-        .social-links a {
-            color: #c9a961;
-            text-decoration: none;
-            margin: 0 15px;
-            font-size: 14px;
-            transition: color 0.3s;
-        }
-
-        .social-links a:hover {
-            color: #fff;
-        }
-
         /* Mobile Responsive */
         @media (max-width: 768px) {
             body {
@@ -345,7 +329,7 @@
     </nav>
 
     <!-- MAIN CONTENT -->
-    <section class="section section-black">
+    <section class="section">
         <div class="section-content">
             <h2>Order Your Favorite Food</h2>
             <p>Call us to place your order. Delivery apps are coming soon.</p>
@@ -400,17 +384,9 @@
     </footer>
 
     <script>
-        $(document).ready(function() {
-            // MOBILE MENU TOGGLE
-            $('#hamburger').click(function() {
-                $('.navbar-menu').toggleClass('active');
-            });
-
-            // Close menu when link is clicked
-            $('.navbar-menu a').click(function() {
-                $('.navbar-menu').removeClass('active');
-            });
-        });
+        const menu = document.querySelector('.navbar-menu');
+        document.getElementById('hamburger').addEventListener('click', () => menu.classList.toggle('active'));
+        menu.addEventListener('click', () => menu.classList.remove('active'));
     </script>
 </body>
 </html>
