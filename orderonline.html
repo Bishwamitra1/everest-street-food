@@ -259,6 +259,10 @@
 
             .hamburger {
                 display: flex;
+                width: 44px;
+                height: 44px;
+                align-items: center;
+                justify-content: center;
             }
 
             .navbar-menu {
@@ -270,15 +274,29 @@
                 flex-direction: column;
                 background: rgba(0, 0, 0, 0.98);
                 gap: 0;
-                padding: 20px 0;
+                align-items: stretch;
+                padding: 0;
+                max-height: calc(100vh - 50px);
+                max-height: calc(100dvh - 50px);
+                overflow-y: auto;
             }
 
             .navbar-menu.active {
                 display: flex;
             }
 
+            .navbar-menu li {
+                flex: none;
+            }
+
             .navbar-menu a {
-                padding: 15px 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 54px;
+                padding: 12px 20px;
+                font-size: 16px;
+                line-height: 1.4;
                 border-bottom: 1px solid #333;
             }
 
