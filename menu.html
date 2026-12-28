@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu | Everest Street Food · Newark, DE</title>
+    <link rel="icon" href="EverestStreetFood.png">
+    <link href="https://fonts.googleapis.com/css2?family=Abel&amp;family=Barlow+Condensed:wght@800&amp;family=DM+Sans:wght@400;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding-top: 55px; }
+        nav { font-family: Abel, Arial, sans-serif; }
+        button { background: none; border: none; padding: 0; }
+        .navbar-menu a { display: block; }
+        /* NAVIGATION BAR STYLES */
+        .navbar-custom {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 8px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            height: 55px;
+        }
+
+        .navbar-logo img {
+            height: 55px;
+            width: auto;
+            display: block;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            margin-left: auto;
+            flex-direction: row;
+        }
+
+        .navbar-menu li {
+            display: inline;
+        }
+
+        .navbar-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            font-weight: 500;
+            white-space: nowrap;
+            padding: 5px 0;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--accent);
+        }
+
+        /* Hamburger Menu Styling */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            width: 30px;
+            height: 25px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding-top: 50px;
+            }
+
+            .navbar-custom {
+                padding: 8px 20px;
+                height: 50px;
+            }
+
+            .navbar-logo img {
+                height: 35px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .navbar-menu {
+                display: none;
+                position: absolute;
+                top: 50px;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(0, 0, 0, 0.98);
+                gap: 0;
+                padding: 20px 0;
+            }
+
+            .navbar-menu.active {
+                display: flex;
+            }
+
+            .navbar-menu a {
+                padding: 15px 30px;
+                border-bottom: 1px solid #333;
+            }
+
+        }
+        :root {
+            --ink: #191917;
+            --paper: #fffaf1;
+            --accent: #ff5635;
+            --red: #ba3018;
+            --display: 'Barlow Condensed', Impact, 'Arial Narrow', sans-serif;
+        }
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+        }
+        a { color: inherit; text-underline-offset: 3px; }
+        .wrap { width: min(1100px, 88%); margin: auto; }
+        header {
+            background: #010103;
+            color: var(--paper);
+            overflow: hidden;
+        }
+        .title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            --banner-height: clamp(55px, 5.5vw, 77px);
+            height: var(--banner-height);
+        }
+        /* Align the artwork inside the original PNG's wide black margins. */
+        .menu-logo {
+            height: 180%;
+            width: auto;
+            margin-right: calc(-.64 * var(--banner-height));
+            transform: translateY(4%);
+        }
+        .location, .order {
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .14em;
+            font-size: 13px;
+        }
+        h1, h2 {
+            font-family: var(--display);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 0;
+            line-height: 1;
+        }
+        h1 { font-size: calc(.54 * var(--banner-height)); letter-spacing: -.035em; margin: 0 0 2px -.025em; }
+        .location { display: flex; align-items: center; gap: 7px; font-size: 10px; }
+        .location::before { content: ''; width: 28px; height: 2px; background: var(--accent); }
+        .categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8%; padding-block: 44px; }
+        .menu-column { display: flex; flex-direction: column; gap: 32px; }
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: clamp(31px, 3.2vw, 43px);
+            padding-bottom: 12px;
+            border-bottom: 3px solid;
+        }
+        h2 span {
+            font: 800 15px 'DM Sans', sans-serif;
+            background: var(--accent);
+            padding: 5px 8px;
+            border-radius: 5px;
+        }
+        article { padding: 16px 0; }
+        article + article { border-top: 1px solid #ded7ca; }
+        article:last-child { padding-bottom: 0; }
+        h3 {
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            font-size: clamp(19px, 1.7vw, 22px);
+            letter-spacing: -.035em;
+        }
+        h3 span { color: var(--red); font-size: .92em; font-variant-numeric: tabular-nums; }
+        p { margin: 5px 0 0; font-size: 16px; line-height: 1.48; color: #57544f; text-wrap: pretty; }
+        .notice { border-left: 3px solid var(--accent); margin-top: 24px; padding: 6px 14px; font-size: 15px; }
+        footer { background: var(--ink); color: var(--paper); }
+        footer .wrap { display: flex; align-items: center; justify-content: space-between; padding: 32px 0; }
+        .order {
+            color: var(--ink);
+            background: var(--accent);
+            padding: 15px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        .order:hover { background: #ff8265; }
+        address { font-style: normal; line-height: 1.8; text-align: right; }
+        @media (max-width: 768px) {
+            .wrap { max-width: 550px; }
+            .categories { grid-template-columns: 1fr; gap: 32px; padding-block: 32px; }
+            /* Interleave the two columns in numbered order on small screens. */
+            .menu-column { display: contents; }
+            .menu-column section:nth-child(2) { order: 2; }
+            .menu-column section:nth-child(3) { order: 3; }
+            .title { --banner-height: clamp(46px, 8vw, 56px); }
+            .location { font-size: 9px; letter-spacing: .1em; }
+            .location::before { width: 16px; }
+            p { font-size: 15px; }
+            footer .wrap { flex-direction: column; gap: 20px; }
+            address { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-custom" aria-label="Main">
+        <a class="navbar-logo" href="index.html"><img src="EverestStreetFood.png" alt="Everest Street Food"></a>
+        <ul class="navbar-menu" id="links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="orderonline.html">Order Online</a></li>
+            <li><a href="index.html#reservations">Reserve a Space</a></li>
+            <li><a href="index.html#about">Visit Us</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Navigation" aria-controls="links" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <header>
+        <div class="wrap title">
+            <div>
+                <h1>Our Menu</h1>
+                <div class="location">Newark, Delaware</div>
+            </div>
+            <img class="menu-logo" src="EverestStreetFood.png" alt="Everest Street Food">
+        </div>
+    </header>
+    <main class="wrap">
+        <div class="categories">
+            <div class="menu-column">
+                <section>
+                    <h2><span aria-hidden="true">01</span> Momos</h2>
+                    <article>
+                        <h3>Steamed Momo <span>$11.99</span></h3>
+                        <p>Nepali chicken dumplings or vegetable dumplings with paneer, served with our signature spicy momo achar (dipping sauce).</p>
+                    </article>
+                    <article>
+                        <h3>Fried Momo <span>$11.99</span></h3>
+                        <p>Dumplings filled with seasoned vegetables or juicy chicken, fried until golden and crisp. Served with dipping sauce.</p>
+                    </article>
+                    <article>
+                        <h3>Jhol Momo <span>$13.99</span></h3>
+                        <p>Steamed chicken or vegetable and paneer dumplings in a tangy soup with Himalayan spices. Choose mild heat or no heat.</p>
+                    </article>
+                </section>
+                <section>
+                    <h2><span aria-hidden="true">03</span> Thukpa</h2>
+                    <article>
+                        <h3>Veg Thukpa <span>$14.99</span></h3>
+                        <p>A Nepali version of Tibetan noodle soup with vegetables and green peas in a spiced broth. Also known as Dharane Thukpa.</p>
+                    </article>
+                    <article>
+                        <h3>Chicken Thukpa <span>$15.99</span></h3>
+                        <p>Nepali noodle soup with chicken, vegetables, green peas and chickpeas in a spiced broth. Topped with chopped onion, green chilies and fresh cilantro.</p>
+                    </article>
+                </section>
+                <section>
+                    <h2><span aria-hidden="true">05</span> Street Snacks</h2>
+                    <article>
+                        <h3>Chatpate <span>$7.99</span></h3>
+                        <p>Puffed rice, crunchy noodles, chickpeas and potatoes tossed with onion, green chilies, cilantro, lemon and spices.</p>
+                    </article>
+                    <article>
+                        <h3>Gilo Chatpate <span>$7.99</span></h3>
+                        <p>Puffed rice, crunchy noodles, peanuts, potatoes, onion, green chilies and cilantro in a maida (wheat flour) sauce.</p>
+                    </article>
+                    <article>
+                        <h3>Panipuri <span>$7.99</span></h3>
+                        <p>Indian-style water balls made with crisp, hollow puris filled with seasoned potatoes and chickpeas. Served with tangy, spicy water.</p>
+                    </article>
+                    <article>
+                        <h3>Veggie Pakora <span>$9.99</span></h3>
+                        <p>Crispy mixed vegetable fritters in spiced chickpea flour batter, served with dipping sauce.</p>
+                    </article>
+                    <article>
+                        <h3>Aalu Chopp <span>$9.99</span></h3>
+                        <p>Spiced mashed potato fritters coated in chickpea flour batter and fried until golden. Served with a tangy dipping sauce.</p>
+                    </article>
+                    <article>
+                        <h3>Sausage <span>$5.99</span></h3>
+                        <p>Golden-fried sausage on a stick with ketchup.</p>
+                    </article>
+                </section>
+            </div>
+            <div class="menu-column">
+                <section>
+                    <h2><span aria-hidden="true">02</span> Chowmein</h2>
+                    <article>
+                        <h3>Veg Chowmein <span>$12.99</span></h3>
+                        <p>A Nepali fried wheat noodle dish with fresh vegetables, green peas, savory sauces and spices.</p>
+                    </article>
+                    <article>
+                        <h3>Chicken Chowmein <span>$13.99</span></h3>
+                        <p>Wheat noodles stir-fried with tender chicken, vegetables, green peas, savory sauces and Nepali spices.</p>
+                    </article>
+                </section>
+                <section>
+                    <h2><span aria-hidden="true">04</span> Chicken Favorites</h2>
+                    <article>
+                        <h3>Butter Chicken <span>$13.99</span></h3>
+                        <p>Tender chicken in a buttery tomato sauce with cream and fenugreek.</p>
+                    </article>
+                    <article>
+                        <h3>Chicken Tikka Masala <span>$13.99</span></h3>
+                        <p>Grilled chicken simmered in a spiced tomato and onion gravy.</p>
+                    </article>
+                    <article>
+                        <h3>Tandoori Chicken <span>$14.99</span></h3>
+                        <p>Chicken marinated in yogurt and spices, roasted until lightly charred.</p>
+                    </article>
+                    <article>
+                        <h3>Chicken Wings <span>$8.99</span></h3>
+                        <p>Six crispy wings tossed in our house spice blend.</p>
+                    </article>
+                    <p class="notice">Prices for Chicken Favorites are estimates.<br><a href="tel:+15718303790">Call to confirm prices and today’s specials.</a></p>
+                </section>
+                <section>
+                    <h2><span aria-hidden="true">06</span> Chai &amp; Drinks</h2>
+                    <article>
+                        <h3>Chai <span>$2.99</span></h3>
+                        <p>Hot milk tea brewed with black tea, ginger, cardamom and spices.</p>
+                    </article>
+                    <article>
+                        <h3>Lassi (16 oz) <span>$4.49</span></h3>
+                        <p>A chilled, lightly sweetened yogurt drink.</p>
+                    </article>
+                    <article>
+                        <h3>Soda <span>$1.99</span></h3>
+                        <p>Ask about today’s selection.</p>
+                    </article>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap">
+            <a class="order" href="orderonline.html">Order Online</a>
+            <address>
+                <a href="tel:+15718303790">(571) 830-3790</a><br>
+                <a href="https://maps.app.goo.gl/pdTVtL3TNW8z5Vjr5">Market East Plaza, Newark, DE</a>
+            </address>
+        </div>
+    </footer>
+    <script>
+        const toggle = document.querySelector('.hamburger');
+        const links = document.getElementById('links');
+        function showLinks(open) {
+            links.classList.toggle('active', open);
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+        toggle.onclick = () => showLinks(!links.classList.contains('active'));
+        links.onclick = () => showLinks(false);
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && links.classList.contains('active')) {
+                showLinks(false);
+                toggle.focus();
+            }
+        });
+    </script>
+</body>
+</html>

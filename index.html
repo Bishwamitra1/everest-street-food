@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Everest Street Food</title>
-    <!-- FAVICON - Add this line -->
+    <link rel="preload" as="image" href="images/web/momo1.jpg" fetchpriority="high">
     <link rel="icon" type="image/png" href="EverestStreetFood.png">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Abel&amp;display=swap" rel="stylesheet"
+          media="print" onload="this.media='all'">
     <style>
         * {
             margin: 0;
@@ -24,15 +23,21 @@
             font-family: 'Abel', Arial, sans-serif;
             background: #000;
             color: #fff;
-            padding-top: 55px;  /* Changed from 70px */
+            font-size: 14px;
+            line-height: 1.42857143;
+            padding-top: 55px;
             margin: 0;
         }
 
+        h1, h2, h3 { margin: 20px 0 10px; line-height: 1.1; font-weight: 500; }
+        h3 { font-size: 24px; }
+        .btn { border-radius: 4px; vertical-align: middle; }
+
         /* HERO SLIDER STYLES */
         .hero-slider-container {
+            height: 600px;
             position: relative;
             width: 100%;
-            height: 600px;
             overflow: hidden;
             background: #000;
             margin-top: 0;  /* Remove negative margin */
@@ -41,6 +46,8 @@
 
         .hero-slide {
             position: absolute;
+            top: 0;
+            pointer-events: none;
             width: 100%;
             height: 100%;
             opacity: 0;
@@ -52,8 +59,27 @@
             justify-content: center;
         }
 
+        /* The inline 96px preview paints before the full photo arrives. */
+        .hero-momo {
+            background-color: #62402a;
+            background-image: url("data:image/jpeg;base64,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");
+            background-position: 26% 55%;
+        }
+
+        .hero-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-momo .hero-photo { object-position: 26% 55%; }
+        .hero-butter-chicken .hero-photo { object-position: 12% 69%; }
+
         .hero-slide.active {
             opacity: 1;
+            pointer-events: auto;
         }
 
         .hero-overlay {
@@ -62,7 +88,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.4);
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.7), rgba(0,0,0,0.32));
         }
 
         .hero-content {
@@ -175,6 +201,19 @@
             color: #000;
         }
 
+        .section-white + .section-white {
+            position: relative;
+        }
+
+        .section-white + .section-white::before {
+            content: "";
+            position: absolute;
+            inset: 0 20px auto;
+            max-width: 1060px;
+            margin: auto;
+            border-top: 2px solid #c9a961;
+        }
+
         .section h2 {
             font-size: 36px;
             margin-bottom: 30px;
@@ -198,6 +237,25 @@
             margin: 0 auto;
         }
 
+        .feature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            max-width: 1060px;
+            text-align: left;
+        }
+
+        .feature-row h2 {
+            margin-top: 0;
+        }
+
+        .feature-row img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
         .btn-primary {
             padding: 12px 35px;
             background: #c9a961;
@@ -218,26 +276,10 @@
             text-decoration: none;
         }
 
-        .gallery-item {
-            margin: 20px 0;
-            text-align: center;
-        }
-
-        .gallery-item img {
-            max-width: 100%;
-            height: auto;
-            margin: 20px 0;
-            border-radius: 8px;
-        }
-
-        /* Vertical Image Display - NO CROPPING */
-        .gallery-item img.vertical {
-            max-width: 500px;
-            height: auto;  /* Changed from 600px to auto - prevents cropping */
-            object-fit: contain;  /* Changed from cover to contain */
-            margin: 30px auto;
-            display: block;
-            border-radius: 8px;
+        @media (min-width: 769px) {
+            #menu .feature-row img {
+                order: -1;
+            }
         }
 
         /* Moving Trailer Animation - SMALLER SIZE */
@@ -372,20 +414,47 @@
             margin: 10px 0;
         }
 
+        .social-box {
+            margin-top: 32px;
+            padding: 22px 16px 16px;
+            background: #000;
+            color: #fff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .social-box .social-heading {
+            margin: 0 0 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
         .social-links {
-            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0 20px;
+            font-size: 16px;
         }
 
         .social-links a {
-            color: #c9a961;
+            color: #fff;
+            padding: 12px 0;
             text-decoration: none;
-            margin: 0 15px;
-            font-size: 14px;
             transition: color 0.3s;
         }
 
-        .social-links a:hover {
-            color: #fff;
+        .social-links a:hover,
+        .social-links a:focus {
+            color: #c9a961;
+            text-decoration: underline;
+        }
+
+        .social-links span {
+            color: #ccc;
+            white-space: nowrap;
+            font-size: 14px;
         }
 
         /* NAVIGATION BAR STYLES */
@@ -460,6 +529,16 @@
 
         /* Mobile Responsive */
         @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: clamp(30px, 8vw, 44px);
+            }
+
+            .feature-row {
+                grid-template-columns: minmax(0, 1fr);
+                text-align: center;
+                gap: 24px;
+            }
+
             body {
                 padding-top: 50px;
             }
@@ -508,7 +587,7 @@
         </div>
         <ul class="navbar-menu">
             <li><a href="orderonline.html">Order Online</a></li>
-            <li><a href="#menu">Menu</a></li>
+            <li><a href="menu.html">Menu</a></li>
             <li><a href="#reservations">Reserve a Space</a></li>
             <li><a href="#about">Visit Us</a></li>
         </ul>
@@ -521,8 +600,9 @@
 
     <!-- HERO SLIDER SECTION -->
     <div class="hero-slider-container">
-        <!-- Slide 1: Order Online -->
-        <div class="hero-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&h=600&fit=crop');">
+        <!-- Slide 1: Order Online. Momo photo by Abhishek Sanwa Limbu, https://unsplash.com/photos/dumpling-dishes-LR559Dcst70 -->
+        <div class="hero-slide hero-momo active">
+            <img class="hero-photo" src="images/web/momo1.jpg" alt="" fetchpriority="high">
             <div class="hero-overlay"></div>
             <div class="hero-content">
                 <h1>Order Online</h1>
@@ -543,12 +623,13 @@
         </div>
 
         <!-- Slide 2: Explore Menu -->
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=1200&h=600&fit=crop');">
+        <div class="hero-slide hero-chowmein">
+            <img class="hero-photo" src="images/web/chowmein.jpg" alt="" fetchpriority="low">
             <div class="hero-overlay"></div>
             <div class="hero-content">
                 <h1>Explore Our Menu</h1>
                 <p>Explore our delicious selection of street food</p>
-                <a href="#" class="btn">View Menu</a>
+                <a href="menu.html" class="btn">View Menu</a>
 
                 <div style="margin-top: 20px;">
                     <div class="moving-trailer-small">
@@ -564,11 +645,12 @@
         </div>
 
         <!-- Slide 3: Make Reservation -->
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1414235077418-3a3357bd89d0?w=1200&h=600&fit=crop');">
+        <div class="hero-slide hero-butter-chicken">
+            <img class="hero-photo" src="images/web/butterChicken.jpg" alt="" fetchpriority="low">
             <div class="hero-overlay"></div>
             <div class="hero-content">
                 <h1>Reserve a Space</h1>
-                <p>Book a space ahead and experience the best street food in town near Mosaic, Fairfax, VA.</p>
+                <p>Reserve your spot for Nepali street food in Newark, Delaware.</p>
                 <a href="#reservations" class="btn">Make a Reservation</a>
 
                 <div style="margin-top: 20px;">
@@ -620,37 +702,42 @@
 
     <!-- ABOUT SECTION -->
     <section class="section section-white" id = "reservations">
-        <div class="section-content">
-            <h2>Welcome to Everest Street Food</h2>
-            <p>We are bringing authentic street taste in our rolling food trailer, maintaining quality and flavor in every dish</p>
+        <div class="section-content feature-row">
+            <div>
+                <h2>Welcome to Everest Street Food</h2>
+                <p>We are bringing authentic street taste in our rolling food trailer, maintaining quality and flavor in every dish</p>
                 <p>Our menu features a variety of dishes inspired by vibrant street food culture.
-                </br>
+                    <br>
                     Whether you're craving a quick bite or a full meal, we have something for you.
                 </p>
-            <a href="#" class="btn-primary">Call us to reserve a street!</a>
+                <a href="tel:5718303790" class="btn-primary">Call us to reserve a street!</a>
+            </div>
+            <img src="images/web/chai.jpg" width="1204" height="872" loading="lazy" fetchpriority="low"
+                 alt="Chai in a clay cup beside a bowl of noodles">
         </div>
     </section>
 
-    <!-- FEATURED ITEM SECTION -->
-    <section class="section section-black">
-        <div class="section-content">
-            <h2>Quick Overview of Our offerings</h2>
-            
-            <!-- Vertical Image -->
-            <div class="gallery-item">
-                <img src="streettheme.png" alt="Ready to Eat?" class="vertical">
-            </div>
-             <div class="section-content">
-            <h2>Follow Us</h2>
-            <div class="social-links">
-                <a href="#" target="_blank">Facebook</a>
-                <a href="#" target="_blank">Instagram</a>
-                <a href="#" target="_blank">TikTok</a>
-                <a href="#" target="_blank">Yelp</a>
+    <!-- MENU OVERVIEW -->
+    <section class="section section-white" id="menu">
+        <div class="section-content feature-row">
+            <div>
+                <h2>Quick Overview of Our Offerings</h2>
+                <p>Start with a plate of momo to share, or go straight for a bowl of chow mein.</p>
+                <p>In the mood for something rich? Try the butter chicken and finish with a cup of chai.</p>
+                <a href="tel:+15718303790" class="btn-primary">Call to Order</a>
 
+                <div class="social-box">
+                    <h3 class="social-heading">Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Everest-Street-Food/61595728307965/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a href="https://www.instagram.com/everest.streetfood/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.tiktok.com/@everest.streetfood" target="_blank" rel="noopener noreferrer">TikTok</a>
+                        <span>Yelp (Coming Soon)</span>
+                    </div>
+                </div>
             </div>
-        </div>
-            
+            <img src="images/web/overview1.jpg" width="1079" height="1400" loading="lazy" fetchpriority="low"
+                 alt="Overhead view of a street food spread with pani puri, samosas and dipping sauces">
         </div>
     </section>
 
@@ -658,10 +745,10 @@
     <section class="section section-white" id="about">
         <div class="section-content">
             <h2>Find Us at the street</h2>
-            <h3>2929 Gallows Rd</h3>
-            <h3>Falls Church, VA 22042</h3>
+            <h3>280 E Main St</h3>
+            <h3>Newark, Delaware 19711</h3>
             <p style="margin-top: 20px;">
-                <strong>Everyday</strong> 4pm - 12:00am<br>
+                <strong>Everyday</strong> 2pm - 12:00am<br>
             </p>
             <div style="margin-top: 20px;">
                     <div class="moving-trailer-small">
@@ -671,7 +758,7 @@
                         <div class="road-small"></div>
                     </div>
                 </div>
-            <a href="#" class="btn-primary" style="margin-top: 20px;">Map</a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=39.6842175%2C-75.7416204&amp;destination_place_id=ChIJOYTE11Srx4kRtZUJUROL7IA" class="btn-primary" style="margin-top: 20px;">Get Directions</a>
             </div>
         </div>
     </section>
@@ -680,84 +767,50 @@
         <div class="section-content">
             <h3>Everest Street Food</h3>
             <p></p>
-            <p> (469) 503-0999 </p>
+            <p> 571 830 3790 </p>
             <p> admin@evereststreetfood.com</p>
             <p style="margin-top: 30px; font-size: 12px;">&copy; 2026 Everest Street Food. All rights reserved.</p>
         </div>
     </footer>
 
     <script>
-        $(document).ready(function() {
-            let currentSlide = 0;
-            const totalSlides = $('.hero-slide').length;
-            let autoPlayInterval;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.nav-dot');
+        let currentSlide = 0;
+        let timer;
 
-            // Function to show slide
-            function showSlide(n) {
-                $('.hero-slide').removeClass('active');
-                $('.nav-dot').removeClass('active');
-                $('.hero-slide').eq(n).addClass('active');
-                $('.nav-dot').eq(n).addClass('active');
+        // Keep the current slide visible until the next photo can be painted.
+        function showSlide(index) {
+            clearTimeout(timer);
+            const photo = slides[index].querySelector('.hero-photo');
+            if (photo.complete && photo.naturalWidth) {
+                slides[currentSlide].classList.remove('active');
+                dots[currentSlide]?.classList.remove('active');
+                currentSlide = index;
+                slides[index].classList.add('active');
+                dots[index]?.classList.add('active');
             }
+            timer = setTimeout(() => showSlide((index + 1) % slides.length), 5000);
+        }
 
-            // Next slide function
-            function nextSlide() {
-                currentSlide = (currentSlide + 1) % totalSlides;
-                showSlide(currentSlide);
-                resetAutoPlay();
-            }
+        const firstPhoto = slides[0].querySelector('.hero-photo');
+        function startSlider() {
+            timer = setTimeout(() => showSlide(1), 5000);
+        }
+        if (firstPhoto.complete) {
+            startSlider();
+        } else {
+            firstPhoto.addEventListener('load', startSlider, { once: true });
+            firstPhoto.addEventListener('error', startSlider, { once: true });
+        }
 
-            // Previous slide function
-            function prevSlide() {
-                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-                showSlide(currentSlide);
-                resetAutoPlay();
-            }
+        document.getElementById('nextBtn')?.addEventListener('click', () => showSlide((currentSlide + 1) % slides.length));
+        document.getElementById('prevBtn')?.addEventListener('click', () => showSlide((currentSlide + slides.length - 1) % slides.length));
+        dots.forEach(dot => dot.addEventListener('click', () => showSlide(Number(dot.dataset.slide))));
 
-            // Auto-play function
-            function autoPlay() {
-                autoPlayInterval = setInterval(nextSlide, 5000);
-            }
-
-            // Reset auto play
-            function resetAutoPlay() {
-                clearInterval(autoPlayInterval);
-                autoPlay();
-            }
-
-            // Click event for next button
-            $('#nextBtn').click(function() {
-                nextSlide();
-            });
-
-            // Click event for previous button
-            $('#prevBtn').click(function() {
-                prevSlide();
-            });
-
-            // Click event for navigation dots
-            $('.nav-dot').click(function() {
-                currentSlide = $(this).data('slide');
-                showSlide(currentSlide);
-                resetAutoPlay();
-            });
-
-            // Start auto-play
-            autoPlay();
-
-            // Console check
-            console.log('Slider loaded successfully with ' + totalSlides + ' slides');
-
-            // MOBILE MENU TOGGLE
-            $('#hamburger').click(function() {
-                $('.navbar-menu').toggleClass('active');
-            });
-
-            // Close menu when link is clicked
-            $('.navbar-menu a').click(function() {
-                $('.navbar-menu').removeClass('active');
-            });
-        });
+        const menu = document.querySelector('.navbar-menu');
+        document.getElementById('hamburger').addEventListener('click', () => menu.classList.toggle('active'));
+        menu.addEventListener('click', () => menu.classList.remove('active'));
     </script>
 </body>
 </html>
